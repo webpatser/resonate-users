@@ -161,9 +161,13 @@ If you also run [`webpatser/resonate-webhooks`](https://github.com/webpatser/res
 
 ## Requirements
 
-- PHP 8.5+
-- Resonate 1.2+
+- PHP 8.6+
+- Resonate 1.4+
 - A Redis server reachable from every Resonate node
+
+## PHP version policy
+
+This package supports only the latest stable PHP release. When a new PHP version is released, the next release of this package requires it and support for the previous PHP version ends. Currently: PHP 8.6.
 
 ## Testing
 
