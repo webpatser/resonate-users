@@ -75,7 +75,7 @@ class UserRegistry
             }
         }
 
-        return array_map('strval', array_keys($sockets));
+        return array_map(strval(...), array_keys($sockets));
     }
 
     /**
@@ -205,7 +205,7 @@ class UserRegistry
             }
         }
 
-        return array_map('strval', array_keys($nodes));
+        return array_map(strval(...), array_keys($nodes));
     }
 
     /**

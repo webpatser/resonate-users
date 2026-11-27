@@ -112,6 +112,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
     /**
      * Boot the plugin: read config and open the long-lived Redis client.
      */
+    #[\Override]
     public function boot(PluginContext $context): void
     {
         $this->context = $context;
@@ -137,6 +138,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
      *
      * @param  array{event?:mixed,channel?:mixed,data?:mixed}  $event
      */
+    #[\Override]
     public function onMessage(Connection $from, array $event): MessageDisposition
     {
         $name = $event['event'] ?? null;
@@ -272,6 +274,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
     /**
      * Handle a connection opening. Identity is not known until signin.
      */
+    #[\Override]
     public function onOpen(Connection $connection): void
     {
         //
@@ -280,6 +283,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
     /**
      * Nothing to record on subscribe; identity comes from signin alone.
      */
+    #[\Override]
     public function onSubscribe(Connection $connection, Channel $channel): void
     {
         //
@@ -288,6 +292,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
     /**
      * Identity is per connection, not per channel, so leaving one changes nothing.
      */
+    #[\Override]
     public function onUnsubscribe(Connection $connection, Channel $channel): void
     {
         //
@@ -296,6 +301,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
     /**
      * Drop a closing connection from the index, and report a user going offline.
      */
+    #[\Override]
     public function onClose(Connection $connection): void
     {
         if ($this->index === null || ! $connection->hasState(self::USER_ID)) {
@@ -324,6 +330,7 @@ class UserChannelPlugin implements ConnectionLifecycle, MessageInterceptor, Serv
      *
      * @return array<int, array{interval: float, callback: callable():void}>
      */
+    #[\Override]
     public function ticks(): array
     {
         return [
